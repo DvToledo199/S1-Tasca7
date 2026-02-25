@@ -177,3 +177,85 @@ temporarily while acknowledging its deprecated status.
 - Deprecated methods still execute normally and do not cause runtime errors.
 - The presence of compiler warnings helps prevent accidental usage in new code.
 - Suppressing warnings should be done consciously and as locally as possible.
+
+---
+
+# Level 2 – Custom Annotations
+
+---
+
+## Exercise 1 – JSON Serialization
+
+---
+
+## Original Statement (Catalan)
+
+Crea una anotació personalitzada que ha de permetre serialitzar un objecte Java en un fitxer JSON.  
+L’anotació ha de rebre el directori on es col·locarà el fitxer resultant.
+
+---
+
+## Description
+
+This exercise introduces the creation and practical use of a **custom annotation** in Java.
+
+A custom annotation called `@SerializeToJson` is defined and applied to a class in order to indicate that its instances should be serialized into a JSON file. The annotation receives a parameter that specifies the output directory where the resulting JSON file will be created.
+
+Using **basic Java Reflection**, the program detects whether a class is annotated and retrieves the directory value defined in the annotation. The object is then converted into a JSON string and written to a file in the specified directory.
+
+The goal of this exercise is to understand how annotations can influence program behavior at runtime, not to build a complete or generic serialization framework.
+
+---
+
+## Project Structure
+
+- `SerializeToJson`
+  - Custom annotation definition
+  - Stores the output directory as a parameter
+  - Configured with `@Retention(RUNTIME)` and `@Target(TYPE)`
+
+- `Person`
+  - Simple POJO used as an example object
+  - Annotated with `@SerializeToJson(directory = "output")`
+
+- `JsonSerializer`
+  - Converts a `Person` object into a JSON string
+  - Checks for the presence of the annotation using reflection
+  - Reads the directory parameter from the annotation
+  - Writes the JSON content into a `.json` file
+
+- `MainTest`
+  - Entry point of the application
+  - Creates a `Person` instance
+  - Invokes the serialization process
+
+---
+
+## Technologies Used
+
+- Java
+- Java Annotations
+- Java Reflection (basic usage)
+- `java.nio.file` for file creation
+- IntelliJ IDEA
+
+---
+
+## Features
+
+- Custom annotation creation
+- Annotation parameter handling
+- Runtime annotation detection using reflection
+- JSON generation from object data
+- File creation in a directory defined by an annotation
+- Clear separation between application entry point and serialization logic
+
+---
+
+## Notes
+
+A JsonSerializer class is used to encapsulate the JSON generation and file creation logic.
+
+This approach keeps the main method simple and allows the annotation parameter (directory) to be applied in a clear and organized way.
+
+The implementation is intentionally straightforward and focused on fulfilling the exercise requirements without adding unnecessary complexity.
