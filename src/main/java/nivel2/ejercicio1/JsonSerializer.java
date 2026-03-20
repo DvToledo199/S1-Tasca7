@@ -25,7 +25,7 @@ public class JsonSerializer {
 
     }
 
-    public void serialize(Person person) {
+    public void serialize(Person person) throws IOException {
 
 
         Class<?> clazz = person.getClass();
@@ -43,7 +43,7 @@ public class JsonSerializer {
             Files.createDirectories(outputPath.getParent());
             Files.writeString(outputPath, json);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new IOException("Error writing JSON file for class " + clazz.getSimpleName() + " in directory '" + directory + "'", e);
         }
     }
 }
